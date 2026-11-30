@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142720">
+    <title>Copiloto Áudio</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="shell masthead-content">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Copiloto Áudio</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="intro">
+        <h1>Transcreva seu áudio</h1>
+        <p>Escolha um arquivo ou grave pelo microfone para converter a fala em texto.</p>
+      </div>
+
+      <div class="workspace">
+        <section class="panel source" aria-labelledby="source-title">
+          <h2 id="source-title">Origem do áudio</h2>
+          <div class="source-options" role="group" aria-label="Origem do áudio">
+            <button id="file-mode" type="button" aria-pressed="true">Arquivo</button>
+            <button id="mic-mode" type="button" aria-pressed="false">Microfone</button>
+          </div>
+
+          <div class="input-area" id="file-panel">
+            <div class="input-symbol" aria-hidden="true">↑</div>
+            <strong>Arraste um áudio até aqui</strong>
+            <p>MP3, WAV, M4A, OGG, FLAC ou WebM</p>
+            <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.mp4,.ogg,.oga,.opus,.aac,.flac,.webm" hidden>
+            <button class="secondary" id="choose-file" type="button">Escolher arquivo</button>
+          </div>
+
+          <div class="input-area" id="mic-panel" hidden>
+            <span class="input-symbol brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <strong id="mic-label">Grave pelo microfone</strong>
+            <p id="record-clock" aria-label="Tempo de gravação" aria-live="off">00:00</p>
+            <button class="secondary" id="record-button" type="button">Iniciar gravação</button>
+          </div>
+
+          <div class="selected" id="selected" hidden>
+            <div class="selected-header">
+              <strong id="audio-name"></strong>
+              <span id="audio-size"></span>
+            </div>
+            <audio id="audio-player" controls preload="metadata" aria-label="Prévia do áudio"></audio>
+          </div>
+
+          <div class="source-footer">
+            <label for="language">Idioma do áudio</label>
+            <select id="language">
+              <option value="pt">Português</option>
+              <option value="auto">Detectar automaticamente</option>
+            </select>
+            <button class="primary" id="transcribe" type="button" disabled>Transcrever áudio</button>
+            <p id="status" class="status" role="status"></p>
+            <p id="error" class="error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section class="panel result" aria-labelledby="result-title">
+          <div class="result-header">
+            <h2 id="result-title">Transcrição</h2>
+            <span id="result-language"></span>
+          </div>
+          <label class="sr-only" for="transcript">Texto da transcrição</label>
+          <textarea id="transcript" placeholder="O texto transcrito aparecerá aqui." readonly spellcheck="true"></textarea>
+          <div class="result-footer">
+            <button class="secondary" id="copy" type="button" disabled>Copiar texto</button>
+            <button class="secondary" id="download" type="button" disabled>Baixar .txt</button>
+            <span id="result-status" class="status" role="status"></span>
+          </div>
+        </section>
+      </div>
+
+      <footer class="page-footer">
+        <span><i aria-hidden="true"></i> Processamento local</span>
+        <span id="limits"></span>
+      </footer>
+    </main>
+  </body>
+</html>
